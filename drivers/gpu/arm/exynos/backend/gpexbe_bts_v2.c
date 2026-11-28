@@ -35,17 +35,23 @@ int gpexbe_bts_set_bts_mo(int val)
 {
 	int ret = 0;
 
+#if IS_ENABLED(CONFIG_EXYNOS_BTS)
 	if (val > 0)
 		ret = bts_add_scenario(bts_info.bts_scen_idx);
 	else
 		ret = bts_del_scenario(bts_info.bts_scen_idx);
+#endif
 
 	return ret;
 }
 
 int gpexbe_bts_init(void)
 {
+#if IS_ENABLED(CONFIG_EXYNOS_BTS)
 	bts_info.bts_scen_idx = bts_get_scenindex("g3d_performance");
+#else
+	bts_info.bts_scen_idx = -1;
+#endif
 
 	gpex_utils_get_exynos_context()->bts_info = &bts_info;
 
