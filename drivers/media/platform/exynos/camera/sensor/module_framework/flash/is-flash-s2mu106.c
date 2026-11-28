@@ -23,8 +23,6 @@
 
 /* MUIC header file */
 #include <linux/muic/common/muic.h>
-#include <linux/muic/slsi/s2mu106/s2mu106-muic.h>
-#include <linux/muic/slsi/s2mu106/s2mu106-muic-hv.h>
 #include <linux/usb/typec/slsi/common/usbpd_ext.h>
 
 #include "is-device-sensor.h"
