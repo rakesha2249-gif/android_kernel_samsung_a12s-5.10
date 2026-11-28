@@ -24,7 +24,7 @@
 
 #if defined(CONFIG_CAMERA_AAS_V21S)
 #include "is-vendor-config_aas_v21s.h"
-#elif defined(CONFIG_CAMERA_HTV_V00)"
+#elif defined(CONFIG_CAMERA_HTV_V00)
 #include "is-vendor-config_htv_v00.h"
 #elif defined(CONFIG_CAMERA_AAV_V13)
 #include "is-vendor-config_aav_v13.h"
