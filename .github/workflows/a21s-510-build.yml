@@ -1,0 +1,36 @@
+name: A21s Linux 5.10 test
+on:
+  workflow_dispatch:
+  push:
+    branches: [a21s-5.10-port]
+    paths: ['.github/workflows/a21s-510-build.yml']
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang-14 llvm-14 lld-14 bc bison flex libssl-dev libelf-dev dwarves gcc-aarch64-linux-gnu gcc-arm-linux-gnueabi device-tree-compiler
+      - name: Configure and compile
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p out
+          export PATH=/usr/lib/llvm-14/bin:$PATH
+          args=(O=out ARCH=arm64 LLVM=1 LLVM_IAS=1 CROSS_COMPILE=aarch64-linux-gnu- CROSS_COMPILE_COMPAT=arm-linux-gnueabi-)
+          clang --version | tee out/toolchain.log
+          make "${args[@]}" exynos850-a21snsxx_defconfig 2>&1 | tee out/configure.log
+          find arch/arm64 -iname '*a21s*' > out/a21s-files.log
+          grep -E 'CONFIG_(EROFS|ANDROID_BINDER|SOC_|BUILD_ARM64_DTBO|MODVERSIONS)' out/.config > out/config-audit.log || true
+          make "${args[@]}" -j"$(nproc)" Image.gz 2>&1 | tee out/build.log
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: A21s-510-experimental
+          include-hidden-files: true
+          path: |
+            out/*.log
+            out/.config
+            out/arch/arm64/boot/Image*
