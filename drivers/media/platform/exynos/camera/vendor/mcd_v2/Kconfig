@@ -88,3 +88,8 @@ config CAMERA_AAU_V12S
         default n
         help
           This camera is aau_v12s project
+
+config CAMERA_AAS_V21S
+	bool "A21s camera project"
+	depends on VENDER_MCD_V2
+	default n
