@@ -24,6 +24,7 @@ jobs:
           find arch/arm64 -iname '*a21s*' > out/a21s-files.log
           grep -E 'CONFIG_(EROFS|ANDROID_BINDER|SOC_|BUILD_ARM64_DTBO|MODVERSIONS)' out/.config > out/config-audit.log || true
           make "${args[@]}" -j"$(nproc)" Image.gz 2>&1 | tee out/build.log
+          make "${args[@]}" -j"$(nproc)" dtbs 2>&1 | tee out/dtb-build.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -33,3 +34,5 @@ jobs:
             out/*.log
             out/.config
             out/arch/arm64/boot/Image*
+            out/arch/arm64/boot/dts/**/*.dtb
+            out/arch/arm64/boot/dts/**/*.dtbo
