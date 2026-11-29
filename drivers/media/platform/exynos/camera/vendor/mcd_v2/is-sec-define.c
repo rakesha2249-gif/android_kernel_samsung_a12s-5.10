@@ -3053,7 +3053,9 @@ int is_sec_readcal_otprom_sr846(int rom_id, struct is_rom_info *finfo,
 	}
 
 	/* SR846 is the dualized front sensor, its map is the rom_dualized_* set */
+	#if defined(CONFIG_CAMERA_EEPROM_DUALIZED)
 	is_sec_readcal_eeprom_dualized(rom_id);
+	#endif
 
 	ret = is_sec_set_registers(client, sensor_sr846_setfile_otp_init,
 				   ARRAY_SIZE(sensor_sr846_setfile_otp_init), position);
